@@ -1,0 +1,53 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net472</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <Nullable>disable</Nullable>
+        <Platforms>x64</Platforms>
+        <AssemblyName>ExponentialClanTiers</AssemblyName>
+        <RootNamespace>ExponentialClanTiers</RootNamespace>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <OutputPath>bin\Win64_Shipping_Client\</OutputPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
+        <PackageReference Include="Bannerlord.ReferenceAssemblies.Core" Version="1.5.7.125802" ExcludeAssets="runtime" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="SubModule.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Ensure SubModule.xml is tracked as content without cluttering bin\Win64_Shipping_Client\ -->
+        <None Include="SubModule.xml" CopyToOutputDirectory="Never" />
+    </ItemGroup>
+
+    <Target Name="PackageBannerlordModule" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+        <PropertyGroup>
+            <ModuleName>ExponentialClanTiers</ModuleName>
+            <PackageRoot>$(MSBuildProjectDirectory)\artifacts\$(ModuleName)</PackageRoot>
+            <PackageBin>$(PackageRoot)\bin\Win64_Shipping_Client</PackageBin>
+            <ZipDir>$(MSBuildProjectDirectory)\dist</ZipDir>
+            <ZipPath>$(ZipDir)\$(ModuleName).zip</ZipPath>
+        </PropertyGroup>
+
+        <!-- Clean previous package output -->
+        <RemoveDir Directories="$(PackageRoot)" />
+        <Delete Files="$(ZipPath)" />
+
+        <!-- Create Bannerlord module layout and zip destination -->
+        <MakeDir Directories="$(PackageBin)" />
+        <MakeDir Directories="$(ZipDir)" />
+        <Copy SourceFiles="$(MSBuildProjectDirectory)\SubModule.xml" DestinationFolder="$(PackageRoot)" />
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PackageBin)" />
+
+        <!-- Zip artifacts\ into sibling dist\ folder so source and destination don't overlap -->
+        <ZipDirectory SourceDirectory="$(MSBuildProjectDirectory)\artifacts" DestinationFile="$(ZipPath)" Overwrite="true" />
+    </Target>
+
+</Project>

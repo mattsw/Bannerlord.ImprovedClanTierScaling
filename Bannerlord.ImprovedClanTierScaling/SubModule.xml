@@ -1,0 +1,33 @@
+﻿<Module>
+    <Name value="ExponentialClanTiers"/>
+    <Id value="ExponentialClanTiers"/>
+    <Version value="v1.0.0"/>
+    <SingleplayerModule value="true"/>
+    <MultiplayerModule value="false"/>
+    <DependedModules>
+        <DependedModule Id="Native"/>
+        <DependedModule Id="SandBoxCore"/>
+        <DependedModule Id="Sandbox"/>
+        <DependedModule Id="StoryMode"/>
+        <DependedModule Id="CustomBattle"/>
+    </DependedModules>
+    <DependedModuleMetadatas>
+        <DependedModuleMetadata id="Native" order="LoadBeforeThis"/>
+        <DependedModuleMetadata id="SandBoxCore" order="LoadBeforeThis"/>
+        <DependedModuleMetadata id="Sandbox" order="LoadBeforeThis"/>
+        <DependedModuleMetadata id="StoryMode" order="LoadBeforeThis"/>
+        <DependedModuleMetadata id="CustomBattle" order="LoadBeforeThis"/>
+    </DependedModuleMetadatas>
+    <SubModules>
+        <SubModule>
+            <Name value="ExponentialClanTiers"/>
+            <DLLName value="ExponentialClanTiers.dll"/>
+            <SubModuleClassType value="ExponentialClanTiers.ExponentialClanTiersSubModule"/>
+            <Tags>
+                <Tag key="DedicatedServerType" value="none"/>
+                <Tag key="IsNoRenderModeElement" value="false"/>
+            </Tags>
+        </SubModule>
+    </SubModules>
+    <Xmls/>
+</Module>
